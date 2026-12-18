@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { AuthLayout } from "../components/auth/AuthLayout";
-import { SocialButtons } from "../components/auth/SocialButtons";
-import { registerTenant } from "../lib/auth";
+import { AuthLayout } from "@/app/components/layout/AuthLayout";
+import { SocialButtons } from "@/app/components/layout/SocialButtons";
+import { registerTenant } from "../../lib/services/auth";
 
 const BUSINESS_TYPES = [
   { value: "HOTEL", label: "Hotel" },

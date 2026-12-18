@@ -1,6 +1,6 @@
 "use client";
 
-import type { SuggestionChip } from "./types";
+import type { SuggestionChip } from "../../types";
 
 export function SuggestionChips({
   chips,

@@ -1,14 +1,14 @@
 "use client";
 
 import { useRef, useState } from "react";
-import type { AppNavItem, Msg, SuggestionChip } from "./types";
+import type { AppNavItem, Msg, SuggestionChip, Business } from "../../types";
 import { BrandMark } from "./BrandMark";
 import { Sidebar } from "./Sidebar";
-import { TopHeader } from "./TopHeader";
+import { TopHeader } from "./TopHeader/TopHeader";
 import { ChatMessages } from "./ChatMessages";
 import { Composer } from "./Composer";
-import { SettingsPanel } from "../pages/SettingsPanel";
 import { SuggestionChips } from "./SuggestionChips";
+import { SettingsPanel } from "../pages/SettingsPanel";
 
 export function AppShell({
   platformName,
@@ -23,6 +23,12 @@ export function AppShell({
   apps,
   chips,
   onAsk,
+  isLoggedIn,
+  businesses = [],
+  activeBusinessId,
+  onSelectBusiness,
+  unreadCount = 0,
+  onOpenNotifications,
 }: {
   platformName: string;
   tagline?: string;
@@ -36,6 +42,12 @@ export function AppShell({
   apps: AppNavItem[];
   chips: SuggestionChip[];
   onAsk: (question: string) => Promise<string>;
+  isLoggedIn?: boolean;
+  businesses?: Business[];
+  activeBusinessId?: string;
+  onSelectBusiness?: (business: Business) => void;
+  unreadCount?: number;
+  onOpenNotifications?: () => void;
 }) {
   const [view, setView] = useState<"chat" | "settings">("chat");
   const [collapsed, setCollapsed] = useState(false);
@@ -104,6 +116,12 @@ export function AppShell({
           onOpenSidebar={() =>
             window.innerWidth < 768 ? setDrawer(true) : setCollapsed(false)
           }
+          isLoggedIn={isLoggedIn}
+          businesses={businesses}
+          activeBusinessId={activeBusinessId}
+          onSelectBusiness={onSelectBusiness}
+          unreadCount={unreadCount}
+          onOpenNotifications={onOpenNotifications}
         />
 
         <section className="flex flex-1 flex-col items-center justify-center overflow-y-auto px-5 pb-12">

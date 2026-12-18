@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { AuthLayout } from "../components/auth/AuthLayout";
-import { SocialButtons } from "../components/auth/SocialButtons";
-import { loginUser } from "../lib/auth";
+import { AuthLayout } from "@/app/components/layout/AuthLayout";
+import { SocialButtons } from "@/app/components/layout/SocialButtons";
+import { loginUser } from "../../lib/services/auth";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");

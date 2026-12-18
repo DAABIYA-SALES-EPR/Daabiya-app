@@ -1,7 +1,8 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import { AppShell } from "./components/ui/AppShell";
-import { AppNavItem, SuggestionChip } from "./components/ui/types";
+import { AppNavItem, SuggestionChip, Business } from "./types";
 
 const APPS: AppNavItem[] = [
   {
@@ -194,6 +195,38 @@ async function askPublicAssistant(question: string): Promise<string> {
 
 export default function HomePage() {
   const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3001";
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [businesses, setBusinesses] = useState<Business[]>([]);
+  const [activeBusinessId, setActiveBusinessId] = useState<string>();
+  const [unreadCount, setUnreadCount] = useState(0);
+
+  useEffect(() => {
+    try {
+      const token = localStorage.getItem("coddle_token");
+      const userStr = localStorage.getItem("coddle_user");
+      if (token && userStr) {
+        setIsLoggedIn(true);
+        // TODO: Fetch businesses from backend /auth/me endpoint
+        // For now, use mock data
+        setBusinesses([
+          { id: "1", name: "Global Dream Group" },
+          { id: "2", name: "Second Location" },
+        ]);
+        setActiveBusinessId("1");
+      }
+    } catch {
+      setIsLoggedIn(false);
+    }
+  }, []);
+
+  function handleSelectBusiness(business: Business) {
+    setActiveBusinessId(business.id);
+    // TODO: Switch business context
+  }
+
+  function handleOpenNotifications() {
+    // TODO: Open notifications panel
+  }
 
   return (
     <AppShell
@@ -203,6 +236,12 @@ export default function HomePage() {
       apps={APPS}
       chips={CHIPS}
       onAsk={askPublicAssistant}
+      isLoggedIn={isLoggedIn}
+      businesses={businesses}
+      activeBusinessId={activeBusinessId}
+      onSelectBusiness={handleSelectBusiness}
+      unreadCount={unreadCount}
+      onOpenNotifications={handleOpenNotifications}
     />
   );
 }

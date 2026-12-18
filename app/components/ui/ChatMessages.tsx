@@ -1,7 +1,7 @@
 "use client";
 
 import type { RefObject } from "react";
-import type { Msg } from "./types";
+import type { Msg } from "../../types";
 
 export function ChatMessages({
   messages,

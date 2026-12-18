@@ -16,3 +16,9 @@ export type SuggestionChip = {
   iconColor?: string;
   icon: ReactNode;
 };
+
+//SIDEBAR HEADER
+export interface Business {
+  id: string;
+  name: string;
+}
