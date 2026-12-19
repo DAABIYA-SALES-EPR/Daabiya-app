@@ -1,6 +1,6 @@
 "use client";
 
-import { AppNavItem } from "../types";
+import { AppNavItem } from "../../../types";
 import type { SidebarUser, SidebarView } from "./types";
 import { useCurrentUser } from "./useCurrentUser";
 import { SidebarHeader } from "./SidebarHeader";
