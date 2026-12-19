@@ -1,5 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
-import type { AppNavItem } from "../types";
+import type { AppNavItem } from "../../../types";
 
 export function SidebarApps({ apps }: { apps: AppNavItem[] }) {
   return (
